@@ -3,8 +3,22 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   agentRules: false,
+  async rewrites() {
+    return [
+      {
+        source: "/tokyo-christmas-2026",
+        destination: "/tokyo-christmas-2026.html",
+      },
+    ];
+  },
   async headers() {
     return [
+      ...["/tokyo-christmas-2026", "/tokyo-christmas-2026.html"].map(
+        (source) => ({
+          source,
+          headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        }),
+      ),
       {
         source: "/media/:path*",
         headers: [
