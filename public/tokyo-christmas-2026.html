@@ -36,24 +36,18 @@
       a {
         color: inherit;
       }
-      button,
-      input,
-      textarea {
+      button {
         font: inherit;
       }
       button,
-      a,
-      input,
-      textarea {
+      a {
         -webkit-tap-highlight-color: transparent;
       }
       button {
         cursor: pointer;
       }
       button:focus-visible,
-      a:focus-visible,
-      input:focus-visible,
-      textarea:focus-visible {
+      a:focus-visible {
         outline: 3px solid #bd8c45;
         outline-offset: 3px;
       }
@@ -195,13 +189,7 @@
         background: var(--pine);
         color: white;
       }
-      .nav .extra {
-        margin-left: auto;
-      }
       .intro {
-        display: grid;
-        grid-template-columns: 1.3fr 1fr;
-        gap: 14px;
         margin: 28px 0 38px;
       }
       .panel,
@@ -257,30 +245,6 @@
         border: 1px solid var(--line);
         border-radius: 20px;
         text-decoration: none;
-      }
-      .progress-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 12px;
-      }
-      .progress-top strong {
-        font-size: 15px;
-      }
-      .progress {
-        height: 8px;
-        background: #e9e2d4;
-        border-radius: 8px;
-        overflow: hidden;
-        margin: 11px 0;
-      }
-      .progress i {
-        display: block;
-        width: 0;
-        height: 100%;
-        background: var(--pine2);
-        border-radius: 8px;
-        transition: width 0.3s;
       }
       .section-heading {
         display: flex;
@@ -372,7 +336,7 @@
       }
       .event {
         display: grid;
-        grid-template-columns: 58px 29px minmax(0, 1fr) 30px;
+        grid-template-columns: 58px 29px minmax(0, 1fr);
         gap: 10px;
         position: relative;
         padding: 13px 0;
@@ -404,30 +368,6 @@
         margin: 4px 0 0;
         color: var(--muted);
       }
-      .event.done h3 {
-        text-decoration: line-through;
-        color: #8a9388;
-      }
-      .event.done {
-        opacity: 0.69;
-      }
-      .tick {
-        border: 1px solid #c7cbbd;
-        background: transparent;
-        width: 25px;
-        height: 25px;
-        border-radius: 8px;
-        color: var(--pine);
-        font-size: 15px;
-        line-height: 1;
-        display: grid;
-        place-items: center;
-      }
-      .tick[aria-pressed="true"] {
-        background: var(--pine);
-        color: white;
-        border-color: var(--pine);
-      }
       .meal {
         border: 1px dashed #bd8b8e;
         background: #fff2ee;
@@ -437,25 +377,6 @@
       }
       .meal .event-main {
         min-width: 0;
-      }
-      .meal input,
-      .meal textarea {
-        width: 100%;
-        background: #fffdf7;
-        border: 1px solid #e4cfc6;
-        border-radius: 8px;
-        padding: 8px 10px;
-        font-size: 13px;
-        min-width: 0;
-        color: var(--ink);
-      }
-      .meal input {
-        margin-top: 7px;
-      }
-      .meal textarea {
-        margin-top: 6px;
-        resize: vertical;
-        min-height: 52px;
       }
       .meal-links {
         display: flex;
@@ -468,9 +389,6 @@
       .meal-links a {
         text-underline-offset: 3px;
       }
-      .meal-open[hidden] {
-        display: none;
-      }
       .hint {
         background: #f1ebdc;
         border-radius: 11px;
@@ -478,44 +396,6 @@
         margin: 15px 0 0;
         font-size: 12px;
         color: #61594e;
-      }
-      .tools {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 18px 0;
-      }
-      .btn {
-        background: var(--pine);
-        color: white;
-        border: 0;
-        border-radius: 10px;
-        padding: 10px 15px;
-        font-weight: 700;
-        font-size: 13px;
-      }
-      .btn.secondary {
-        color: var(--pine);
-        background: transparent;
-        border: 1px solid #9cae9f;
-      }
-      .check-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-      .check-item {
-        display: flex;
-        align-items: start;
-        gap: 10px;
-        padding: 10px 0;
-        font-size: 13px;
-      }
-      .check-item input {
-        accent-color: var(--pine);
-        width: 18px;
-        height: 18px;
-        margin: 2px 0 0;
       }
       .transfer {
         margin: 8px 0 8px 68px;
@@ -557,48 +437,15 @@
         color: var(--muted);
         margin: 0 0 16px;
       }
-      .check-item {
-        min-height: 44px;
-        cursor: pointer;
-      }
-      .check-item.done {
-        color: var(--muted);
-        text-decoration: line-through;
-      }
-      .check-summary {
-        margin: 0 0 12px;
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--pine2);
-      }
-      .storage-status {
-        min-height: 24px;
-        margin-top: 12px;
-        font-size: 12px;
-        color: var(--pine2);
-      }
-      .storage-status[data-error="true"] {
-        color: var(--red);
-        font-weight: 700;
-      }
-      .tools button {
-        min-height: 44px;
-      }
       @media (max-width: 620px) {
         .transfer {
           margin-left: 0;
           padding: 12px;
         }
-        .tools button {
-          flex: 1 1 140px;
-        }
       }
       @media print {
         .transfer {
           break-inside: avoid;
-        }
-        .storage-status {
-          display: none;
         }
       }
       .sources {
@@ -653,9 +500,6 @@
         .snow {
           display: none;
         }
-        .progress i {
-          transition: none;
-        }
       }
       @media (max-width: 620px) {
         .shell {
@@ -677,7 +521,6 @@
           margin-top: 0;
         }
         .intro {
-          grid-template-columns: 1fr;
           margin: 20px 0 28px;
         }
         .panel {
@@ -690,7 +533,7 @@
           padding: 12px 13px 17px;
         }
         .event {
-          grid-template-columns: 45px 24px minmax(0, 1fr) 25px;
+          grid-template-columns: 45px 24px minmax(0, 1fr);
           gap: 6px;
         }
         .event h3 {
@@ -701,9 +544,6 @@
         }
         .time {
           font-size: 11px;
-        }
-        .check-grid {
-          grid-template-columns: 1fr;
         }
         .nav a {
           padding: 8px 12px;
@@ -737,12 +577,9 @@
         }
         .art,
         .nav-wrap,
-        .tools,
-        .tick,
         .snow,
         .scallop,
         .top button,
-        .progress,
         .chip,
         .meal-links {
           display: none !important;
@@ -767,12 +604,6 @@
         }
         .intro {
           margin: 10px 0;
-        }
-        .meal input,
-        .meal textarea {
-          border: 0;
-          background: transparent;
-          padding: 0;
         }
         .sources {
           display: none;
@@ -949,8 +780,7 @@
     <div class="nav-wrap">
       <nav class="shell nav" aria-label="여행 날짜">
         <a href="#day1" class="active">24 · Eve</a
-        ><a href="#day2">25 · Christmas</a><a href="#day3">26 · Goodbye</a
-        ><a href="#check" class="extra">✓ 준비물</a>
+        ><a href="#day2">25 · Christmas</a><a href="#day3">26 · Goodbye</a>
       </nav>
     </div>
     <main class="shell">
@@ -981,24 +811,6 @@
             </div>
           </div>
         </section>
-        <section class="panel">
-          <div class="kicker">Little moments, big memories</div>
-          <div class="progress-top">
-            <strong>완료한 일정</strong><span id="progressText">0 / 0</span>
-          </div>
-          <div
-            class="progress"
-            role="progressbar"
-            aria-label="일정 완료율"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="0"
-          >
-            <i id="progressBar"></i>
-          </div>
-          <a class="small" href="#check" id="prepSummary">준비물 0 / 7 완료</a>
-          <div class="storage-status" id="storageTop"></div>
-        </section>
       </div>
       <div class="section-heading">
         <h2>Our itinerary</h2>
@@ -1009,56 +821,6 @@
         예상치예요. 실제 열차 시각·운임은 각 구간의 길찾기에서 확인해요.
       </p>
       <div id="days"></div>
-      <section class="panel" id="check" style="scroll-margin-top: 75px">
-        <div class="kicker">Before we go</div>
-        <h2 style="font-size: 29px; margin: 4px 0 10px">Christmas checklist</h2>
-        <p class="check-summary" id="checkProgress" aria-live="polite">
-          0 / 7 준비 완료
-        </p>
-        <div
-          class="progress"
-          role="progressbar"
-          aria-label="준비물 완료율"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
-          <i id="checkProgressBar"></i>
-        </div>
-        <div class="check-grid" id="checks"></div>
-        <div class="tools">
-          <button type="button" class="btn" id="saveNow">이 기기에 저장</button>
-          <button type="button" class="btn secondary" id="saveCopy">
-            HTML 사본 저장
-          </button>
-          <button type="button" class="btn secondary" id="exportData">
-            기록 내보내기
-          </button>
-          <button type="button" class="btn secondary" id="importData">
-            기록 불러오기
-          </button>
-          <button type="button" class="btn secondary" id="print">
-            인쇄 / PDF
-          </button>
-          <button type="button" class="btn secondary" id="reset">
-            기록 초기화
-          </button>
-          <input
-            type="file"
-            id="importFile"
-            accept="application/json,.json"
-            hidden
-            aria-label="여행 기록 파일"
-          />
-        </div>
-        <p class="small">이 브라우저에 자동 저장 · 기기 간 자동 동기화 없음</p>
-        <div
-          class="storage-status"
-          id="status"
-          role="status"
-          aria-live="polite"
-        ></div>
-      </section>
       <details class="panel sources">
         <summary>공식 행사 안내 및 타베로그 · 2026.12.10 확인</summary>
         <a href="https://www.gotokyo.org/en/spot/ev129/index.html"
@@ -1114,64 +876,6 @@
         <div>CHRISTMAS 2026 · 24–26 DEC</div>
       </footer>
     </main>
-    <script id="saved-data" type="application/json">
-      {}
-    </script>
-    <script id="trip-state">
-      function normalizeTripState(value) {
-        if (!value || typeof value !== "object" || Array.isArray(value)) {
-          throw new Error("여행 기록 형식이 올바르지 않아요.");
-        }
-        const result = { done: {}, meals: {}, checks: {} };
-        for (const field of ["done", "checks"]) {
-          const pattern = field === "done" ? /^\d+-\d+$/ : /^\d+$/;
-          for (const [id, checked] of Object.entries(value[field] || {})) {
-            if (pattern.test(id) && typeof checked === "boolean")
-              result[field][id] = checked;
-          }
-        }
-        for (const [id, meal] of Object.entries(value.meals || {})) {
-          if (!/^\d+-\d+$/.test(id) || !meal || typeof meal !== "object")
-            continue;
-          result.meals[id] = {};
-          for (const field of ["name", "url", "notes"]) {
-            if (typeof meal[field] === "string")
-              result.meals[id][field] = meal[field];
-          }
-        }
-        if (
-          typeof value.savedAt === "string" &&
-          Number.isFinite(Date.parse(value.savedAt))
-        )
-          result.savedAt = value.savedAt;
-        return result;
-      }
-      function readTripBackup(text) {
-        const backup = JSON.parse(text);
-        if (backup?.app !== "tokyo-christmas-2026" || backup.version !== 1) {
-          throw new Error(
-            "이 여행 페이지에서 내보낸 JSON 파일을 선택해 주세요.",
-          );
-        }
-        return normalizeTripState(backup.state);
-      }
-      function serializeTripState(value, copyId) {
-        return JSON.stringify({ ...normalizeTripState(value), copyId }).replace(
-          /</g,
-          "\\u003c",
-        );
-      }
-      function storeTripState(
-        storage,
-        key,
-        value,
-        now = new Date().toISOString(),
-      ) {
-        const next = { ...normalizeTripState(value), savedAt: now };
-        storage.setItem(key, JSON.stringify(next));
-        return next;
-      }
-    </script>
     <script id="trip-app">
       const data = [
         {
@@ -1328,70 +1032,6 @@
           ],
         },
       ];
-      const checklist = [
-        "12월 24일 디너 예약",
-        "12월 25일 점심·저녁 선정",
-        "시바공원 마켓 입장권 예매",
-        "호텔 연박 동일 객실 요청",
-        "여권 · 교통카드 · 충전기",
-        "26일 공항·나에바 이동편 확인",
-        "따뜻한 옷 · 장갑 · 목도리",
-      ];
-      let embedded = {},
-        storageWarning = "";
-      try {
-        embedded = JSON.parse(
-          document.getElementById("saved-data").textContent || "{}",
-        );
-      } catch {
-        storageWarning =
-          "HTML에 포함된 기록을 읽지 못했어요. 백업 파일을 불러와 주세요.";
-      }
-      const key =
-        "tokyo-christmas-2026-v1" +
-        (typeof embedded?.copyId === "string" &&
-        /^[a-z0-9-]{1,128}$/i.test(embedded.copyId)
-          ? "-" + embedded.copyId
-          : "");
-      let state;
-      try {
-        state = normalizeTripState(embedded);
-      } catch {
-        state = normalizeTripState({});
-      }
-      try {
-        const local = localStorage.getItem(key);
-        if (local) state = normalizeTripState(JSON.parse(local));
-      } catch {
-        storageWarning =
-          "기존 기기 기록을 읽을 수 없어요. 백업 파일을 불러오거나 현재 기록을 내보내 보관해 주세요.";
-      }
-      function showStatus(message, error = false) {
-        for (const id of ["status", "storageTop"]) {
-          const el = document.getElementById(id);
-          el.textContent = message;
-          el.dataset.error = String(error);
-        }
-      }
-      function savedMessage() {
-        return state.savedAt
-          ? "기기 저장 완료 · " +
-              new Date(state.savedAt).toLocaleString("ko-KR")
-          : "아직 저장된 변경사항 없음";
-      }
-      function persist() {
-        try {
-          state = storeTripState(localStorage, key, state);
-          showStatus(savedMessage());
-          return true;
-        } catch {
-          showStatus(
-            "기기에 저장하지 못했어요. 기록 내보내기 또는 HTML 사본 저장으로 보관해 주세요.",
-            true,
-          );
-          return false;
-        }
-      }
       function map(q) {
         return (
           "https://www.google.com/maps/search/?api=1&query=" +
@@ -1429,7 +1069,7 @@
         shuttle:
           "https://www.princehotels.com/naeba/news/free-shuttle-bus-reservation/",
       };
-      // Transfers are attached after existing event IDs so saved checkmarks do not move.
+      // Each key places transport advice directly after its itinerary event.
       const transfers = {
         "0-0": [
           {
@@ -1684,26 +1324,6 @@
         roppongi: "https://tabelog.com/en/tokyo/A1307/",
         ginza: "https://tabelog.com/en/tokyo/A1301/rank/",
       };
-      function updateProgress() {
-        const all = data.flatMap((d, i) => d.events.map((_, j) => `${i}-${j}`)),
-          n = all.filter((id) => state.done[id]).length,
-          p = Math.round((100 * n) / all.length);
-        document.getElementById("progressText").textContent =
-          `${n} / ${all.length}`;
-        document.getElementById("progressBar").style.width = p + "%";
-        document.querySelector(".progress").setAttribute("aria-valuenow", p);
-        const prepared = checklist.filter((_, i) => state.checks[i]).length;
-        document.getElementById("prepSummary").textContent =
-          `준비물 ${prepared} / ${checklist.length} 완료`;
-        document.getElementById("checkProgress").textContent =
-          `${prepared} / ${checklist.length} 준비 완료`;
-        const prepPercent = Math.round((100 * prepared) / checklist.length);
-        document.getElementById("checkProgressBar").style.width =
-          prepPercent + "%";
-        document
-          .querySelector('[aria-label="준비물 완료율"]')
-          .setAttribute("aria-valuenow", prepPercent);
-      }
       function render() {
         const root = document.getElementById("days");
         root.innerHTML = "";
@@ -1718,71 +1338,14 @@
           d.events.forEach(([time, ico, title, desc, loc, meal], j) => {
             const id = `${i}-${j}`,
               li = document.createElement("li");
-            li.className =
-              "event" + (meal ? " meal" : "") + (state.done[id] ? " done" : "");
-            li.innerHTML = `<div class="time">${time}</div><div class="ico">${ico}</div><div class="event-main"><h3>${title}</h3><p>${desc}${loc ? ' · <a target="_blank" rel="noopener" href="' + map(loc) + '">지도 ↗</a>' : ""}</p>${meal ? `<input type="text" aria-label="${title} 식당 이름" placeholder="식당 이름을 여기에 적어 주세요"><input type="url" aria-label="${title} 링크" placeholder="타베로그 또는 예약 링크 (선택)"><textarea rows="2" aria-label="${title} 메모" placeholder="예약 시간 · 가격 · 메뉴 메모"></textarea><div class="meal-links"><a href="${tabelog[meal]}" target="_blank" rel="noopener">타베로그에서 찾기 ↗</a><a class="meal-open" hidden target="_blank" rel="noopener">저장한 링크 열기 ↗</a></div>` : ""}</div><button type="button" class="tick" aria-label="${title} 완료 체크" aria-pressed="${!!state.done[id]}">${state.done[id] ? "✓" : ""}</button>`;
+            li.className = "event" + (meal ? " meal" : "");
+            li.innerHTML = `<div class="time">${time}</div><div class="ico">${ico}</div><div class="event-main"><h3>${title}</h3><p>${desc}${loc ? ' · <a target="_blank" rel="noopener" href="' + map(loc) + '">지도 ↗</a>' : ""}</p>${meal ? `<div class="meal-links"><a href="${tabelog[meal]}" target="_blank" rel="noopener">타베로그에서 찾기 ↗</a></div>` : ""}</div>`;
             list.appendChild(li);
             renderTransfer(id, list);
-            const tick = li.querySelector(".tick");
-            tick.onclick = () => {
-              state.done[id] = !state.done[id];
-              tick.setAttribute("aria-pressed", !!state.done[id]);
-              tick.textContent = state.done[id] ? "✓" : "";
-              li.classList.toggle("done", !!state.done[id]);
-              updateProgress();
-              persist();
-            };
-            if (meal) {
-              const fields = li.querySelectorAll("input,textarea"),
-                link = li.querySelector(".meal-open"),
-                m = state.meals[id] || {};
-              const keys = ["name", "url", "notes"];
-              function sync() {
-                const url = fields[1].value.trim();
-                let valid = false;
-                try {
-                  valid = ["https:", "http:"].includes(new URL(url).protocol);
-                } catch (e) {}
-                link.hidden = !valid;
-                if (valid) link.href = url;
-                else link.removeAttribute("href");
-              }
-              fields.forEach((el, k) => {
-                el.value = m[keys[k]] || "";
-                el.addEventListener("input", () => {
-                  state.meals[id] = state.meals[id] || {};
-                  state.meals[id][keys[k]] = el.value;
-                  sync();
-                  persist();
-                });
-              });
-              sync();
-            }
           });
         });
-        const c = document.getElementById("checks");
-        c.innerHTML = "";
-        checklist.forEach((label, i) => {
-          const row = document.createElement("label");
-          row.className = "check-item";
-          const input = document.createElement("input");
-          input.type = "checkbox";
-          input.checked = !!state.checks[i];
-          row.classList.toggle("done", input.checked);
-          input.onchange = () => {
-            state.checks[i] = input.checked;
-            row.classList.toggle("done", input.checked);
-            updateProgress();
-            persist();
-          };
-          row.append(input, document.createTextNode(label));
-          c.appendChild(row);
-        });
-        updateProgress();
       }
       render();
-      showStatus(storageWarning || savedMessage(), !!storageWarning);
-      document.getElementById("saveNow").onclick = persist;
       document.querySelectorAll(".nav a").forEach(
         (a) =>
           (a.onclick = () => {
@@ -1791,93 +1354,6 @@
               .forEach((x) => x.classList.toggle("active", x === a));
           }),
       );
-      document.getElementById("print").onclick = () => window.print();
-      document.getElementById("reset").onclick = () => {
-        if (confirm("식당 메모와 완료 기록을 모두 지울까요?")) {
-          state = { done: {}, meals: {}, checks: {} };
-          persist();
-          render();
-        }
-      };
-      function downloadFile(content, type, filename) {
-        const url = URL.createObjectURL(new Blob([content], { type }));
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 10000);
-      }
-      document.getElementById("exportData").onclick = () => {
-        downloadFile(
-          JSON.stringify(
-            {
-              app: "tokyo-christmas-2026",
-              version: 1,
-              state: normalizeTripState(state),
-            },
-            null,
-            2,
-          ),
-          "application/json;charset=utf-8",
-          "tokyo-christmas-2026-records.json",
-        );
-        showStatus(
-          "기록 파일 다운로드 요청 완료 · tokyo-christmas-2026-records.json",
-        );
-      };
-      const importFile = document.getElementById("importFile");
-      document.getElementById("importData").onclick = () => importFile.click();
-      importFile.onchange = async () => {
-        const file = importFile.files[0];
-        if (!file) return;
-        try {
-          if (file.size > 1024 * 1024)
-            throw new Error("1MB 이하의 여행 기록 JSON 파일을 선택해 주세요.");
-          const incoming = readTripBackup(await file.text());
-          const hasChanges =
-            Object.values(state.done).some(Boolean) ||
-            Object.values(state.checks).some(Boolean) ||
-            Object.values(state.meals).some((meal) =>
-              Object.values(meal).some(Boolean),
-            );
-          if (
-            hasChanges &&
-            !confirm("현재 기기의 체크·메모를 파일의 기록으로 바꿀까요?")
-          )
-            return;
-          state = incoming;
-          render();
-          if (persist()) showStatus("기록 불러오기 완료 · " + savedMessage());
-        } catch (error) {
-          showStatus(
-            "불러오지 못했어요. " +
-              (error instanceof SyntaxError
-                ? "JSON 파일을 확인해 주세요."
-                : error.message),
-            true,
-          );
-        } finally {
-          importFile.value = "";
-        }
-      };
-      document.getElementById("saveCopy").onclick = () => {
-        const clone = document.documentElement.cloneNode(true);
-        clone.querySelector("#saved-data").textContent = serializeTripState(
-          state,
-          crypto.randomUUID(),
-        );
-        clone.querySelector("#days").innerHTML = "";
-        clone.querySelector("#checks").innerHTML = "";
-        clone.querySelectorAll(".snow").forEach((n) => n.remove());
-        downloadFile(
-          "<!doctype html>\n" + clone.outerHTML,
-          "text/html;charset=utf-8",
-          "our_tokyo_christmas_2026.html",
-        );
-        showStatus("HTML 사본 다운로드 요청 완료 · 현재 체크·메모 포함");
-      };
       const hero = document.querySelector(".hero"),
         toggle = document.getElementById("snowToggle");
       for (let i = 0; i < 25; i++) {
